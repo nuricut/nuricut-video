@@ -2,15 +2,55 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.nuricut.video" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.nuricut.video"
+        }
+      ],
       "destination": "https://nuricut.video/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:name(shorts|gif|thumbnail|guide|privacy|terms|licenses)",
+      "destination": "/:name.html",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(ko|zh|ja)/:name(shorts|gif|thumbnail|guide|privacy|terms|licenses)",
+      "destination": "/:lang/:name.html",
+      "permanent": true
+    },
+    {
+      "source": "/pdf/:name(merge|split|organize|images-to-pdf|pdf-to-images|extract-text|page-numbers|watermark|sign|crop|compress|remove-metadata|guide)",
+      "destination": "/pdf/:name.html",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(ko|zh|ja)/pdf/:name(merge|split|organize|images-to-pdf|pdf-to-images|extract-text|page-numbers|watermark|sign|crop|compress|remove-metadata|guide)",
+      "destination": "/:lang/pdf/:name.html",
+      "permanent": true
+    },
+    {
+      "source": "/kids/:name(stopmotion|pixel)",
+      "destination": "/kids/:name.html",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(ko|zh|ja)/kids/:name(stopmotion|pixel)",
+      "destination": "/:lang/kids/:name.html",
       "permanent": true
     }
   ],
   "headers": [
     {
       "source": "/assets/:path*",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ]
 }
